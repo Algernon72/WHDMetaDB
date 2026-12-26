@@ -21,5 +21,6 @@ export const categories = {
 }
 export const names = Object.keys(categories)
 export function mask(label) {
+  if(names.includes(label)) return 1<<names.indexOf(label)
   return names.reduce((bits,name,i)=>categories[name].split('|').includes(label)?bits|(1<<i):bits,0)
 }

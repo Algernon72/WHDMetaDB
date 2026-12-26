@@ -1,6 +1,6 @@
 # WHDMetaDB
 
-Open WHDLoad metadata for LightTreeFM and other Amiga launchers. Generated from [Wikidata](https://www.wikidata.org/wiki/Property:P12225) under [CC0](LICENSE). No game files are included.
+Open WHDLoad metadata for LightTreeFM and other Amiga launchers. Generated from editorial corrections and [Wikidata](https://www.wikidata.org/wiki/Property:P12225) under [CC0](LICENSE). No game files are included.
 
 [Binary download](https://raw.githubusercontent.com/Algernon72/WHDMetaDB/main/database/WHDMetadata.dat) · [CSV](database/WHDMetadata.csv) · [Version and coverage](https://raw.githubusercontent.com/Algernon72/WHDMetaDB/main/database/version.txt)
 
@@ -12,7 +12,13 @@ Match the exact case-sensitive WHDLoad database ID (P12225). Slave filenames may
 
 GitHub Actions checks every Sunday at 04:27 UTC, on generator or correction changes and on manual dispatch. The update stops if a coverage count falls by more than 5%. Run `node tools/generate.mjs` from the repository root with Node 24 to regenerate locally. No dependencies or API keys are required.
 
-For CC0 corrections edit [corrections.csv](overrides/corrections.csv). Use one line per ID, pipes between multiple labels and double quotes around fields containing commas. Empty fields preserve existing values and a single hyphen clears a field. Include a source in the pull request. Only submit data you can release under CC0.
+## Persistent corrections
+
+Edit only [overrides.csv](overrides.csv) for corrections. The weekly job reads it after Wikidata and writes only the generated database files. Run **node tools/test-overrides.mjs** before regenerating.
+
+Use one row per ID without the .slave extension. Leave alias_of blank for a game. Empty metadata fields preserve upstream values, a hyphen clears a field and other values replace it. Separate labels with pipes and quote fields containing commas. Prefer the normalized categories below. Include a source or editorial rationale. A Wikidata link may identify the game without supplying the editorial category. Only contribute data you can release under CC0.
+
+For a variant, set alias_of to the exact game ID and leave year, genres and publishers empty. Aliases inherit the corrected fields on every build and count as separate lookup records in both manifests. Duplicate edits, missing targets, chained aliases and collisions with new upstream IDs stop publication for review.
 
 ## Binary format 1
 

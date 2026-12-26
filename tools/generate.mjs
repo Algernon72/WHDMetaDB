@@ -28,15 +28,9 @@ for(const [i,p] of [
 console.log(games.size,[...games.keys()].filter(k=>!/^[\w.-]+$/.test(k)).slice(0,20))
 
 const header='id,year,genres,publishers'
-const fixes=fs.readFileSync('overrides/corrections.csv','utf8').trim().split(/\r?\n/)
-assert.equal(fixes.shift(),header)
-for(const line of fixes){
-  const cells=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(s=>s.replace(/^"(.*)"$/,'$1').replaceAll('""','"'))
-  assert.equal(cells.length,4)
-  const id=cells.shift()
-  if(!games.has(id)) games.set(id,[new Set(),new Set(),new Set()])
-  cells.forEach((v,i)=>{if(v) games.get(id)[i]=new Set(v==='-'?[]:v.split('|'))})
-}
+import {applyOverrides} from './overrides.mjs'
+const stats=applyOverrides(games,fs.readFileSync('overrides.csv','utf8'))
+console.log(stats)
 const rows=[...games.keys()].sort().map(id=>{
   const [years,g,p]=games.get(id)
   return [id,[...years].sort()[0]||'',[...g].sort(),[...p].sort()]
@@ -87,6 +81,7 @@ const path='database/v2'
 fs.mkdirSync(path,{recursive:true})
 const manifest=path+'/version.txt'
 const prior=fs.existsSync(manifest)?JSON.parse(fs.readFileSync(manifest)):{}
+assert(classified>=(prior.classified||0)*0.95,'Category coverage dropped by more than 5%')
 const hash=createHash('sha256').update(v2).digest('hex')
 const meta={...info,format:2,classified,bytes:v2.length,sha256:hash,updated:prior.sha256===hash?prior.updated:new Date().toISOString()}
 fs.writeFileSync(path+'/WHDMetadata.dat',v2)
