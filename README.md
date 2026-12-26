@@ -24,3 +24,9 @@ All 16-bit integers are unsigned big-endian. Strings are null-terminated UTF-8. 
 
 The JSON file version.txt gives the UTC time of the last data change, byte length and SHA-256 of the binary. Verify size and digest before replacing the local copy. Keep the previous file if validation fails and retry later.
 
+
+## Normalized categories (LightTreeFM 1.2462 and later)
+
+[Version 2](database/v2) keeps the original labels for Game Info and adds a category index. The signature is WHD2. After the last record there is one unsigned big-endian 32-bit mask per genre dictionary entry, in dictionary order. Bits 0 to 17, least significant first, are Action, Adventure, Arcade, Beat 'em up, Fighting, Flight, FPS, Platform, Puzzle, Racing, RPG, Run and Gun, Shoot 'em up, Simulation, Sports, Strategy, Text Adventure and Other. Combine all labels with bitwise OR. Zero means Unclassified. Themes alone do not identify gameplay.
+
+See [mapping](tools/categories.mjs) and [per-game categories](database/v2/categories.csv). The weekly job publishes both formats. Keep the original URLs for version 1 readers.

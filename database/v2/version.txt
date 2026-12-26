@@ -1,0 +1,11 @@
+{
+  "format": 2,
+  "records": 2382,
+  "withGenres": 1526,
+  "withYear": 41,
+  "withPublisher": 23,
+  "bytes": 44489,
+  "sha256": "2b7f9b0323ca8d2ffab01a55b61628cca1fb17f4a226cea85753afea85f088b7",
+  "updated": "2026-12-26T16:17:00.839Z",
+  "classified": 1515
+}

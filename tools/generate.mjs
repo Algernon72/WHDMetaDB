@@ -68,3 +68,28 @@ console.log(info)
 fs.writeFileSync('database/WHDMetadata.dat',data)
 fs.writeFileSync('database/WHDMetadata.csv',csv.join('\n')+'\n')
 fs.writeFileSync(version,JSON.stringify(info,null,2)+'\n')
+import {mask,names} from './categories.mjs'
+
+// Preserve the original dictionary and records. One big-endian mask per label.
+assert.equal(names.length,18)
+assert.equal(mask('puzzle-platformer'),(1<<7)|(1<<8))
+assert.equal(mask('science fiction video game'),0)
+const trailer=Buffer.alloc(genres.length*4)
+genres.forEach((g,i)=>trailer.writeUInt32BE(mask(g),4*i))
+const v2=Buffer.concat([Buffer.from('WHD2'),data.subarray(4),trailer])
+const cats=rows.map(([id,,labels])=>{
+  const bits=labels.reduce((b,l)=>b|mask(l),0)
+  return [id,names.filter((_,i)=>bits&(1<<i)).join('|')]
+})
+const classified=cats.filter(r=>r[1]).length
+assert(classified>1300)
+const path='database/v2'
+fs.mkdirSync(path,{recursive:true})
+const manifest=path+'/version.txt'
+const prior=fs.existsSync(manifest)?JSON.parse(fs.readFileSync(manifest)):{}
+const hash=createHash('sha256').update(v2).digest('hex')
+const meta={...info,format:2,classified,bytes:v2.length,sha256:hash,updated:prior.sha256===hash?prior.updated:new Date().toISOString()}
+fs.writeFileSync(path+'/WHDMetadata.dat',v2)
+fs.writeFileSync(manifest,JSON.stringify(meta,null,2)+'\n')
+fs.writeFileSync(path+'/categories.csv','id,categories\n'+cats.map(r=>r.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\n')+'\n')
+console.log(meta)
