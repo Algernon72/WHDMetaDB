@@ -6,7 +6,7 @@ Open WHDLoad metadata for LightTreeFM and other Amiga launchers. Generated from 
 
 ## Matching and coverage
 
-Match the exact case-sensitive WHDLoad database ID (P12225). Slave filenames may differ. English genre labels (P136) describe the game across platforms. Multiple values are sorted alphabetically. Dates (P577, earliest year) and publishers (P123) require an explicit Amiga qualifier (P400 = Q100047), so coverage is limited. Missing fields mean unknown. Prefer local information where available.
+Match the exact case-sensitive WHDLoad identifier on Wikidata (P12225). Slave filenames may differ. English genre labels (P136) describe the game across platforms. Multiple values are sorted alphabetically. Dates (P577, earliest year) and publishers (P123) require an explicit Amiga qualifier (P400 = Q100047), so coverage is limited. Missing fields mean unknown. Prefer local information where available.
 
 ## Updates
 
@@ -36,3 +36,11 @@ The JSON file version.txt gives the UTC time of the last data change, byte lengt
 [Version 2](database/v2) keeps the original labels for Game Info and adds a category index. The signature is WHD2. After the last record there is one unsigned big-endian 32-bit mask per genre dictionary entry, in dictionary order. Bits 0 to 17, least significant first, are Action, Adventure, Arcade, Beat 'em up, Fighting, Flight, FPS, Platform, Puzzle, Racing, RPG, Run and Gun, Shoot 'em up, Simulation, Sports, Strategy, Text Adventure and Other. Combine all labels with bitwise OR. Zero means Unclassified. Themes alone do not identify gameplay.
 
 See [mapping](tools/categories.mjs) and [per-game categories](database/v2/categories.csv). The weekly job publishes both formats. Keep the original URLs for version 1 readers.
+
+## Provenance of the rebuilt baseline (2027-01-01)
+
+The baseline starts with 2,382 Wikidata P12225 records. We replaced the entire previous overrides table. The new 442 alias links use local LightTreeFM slave identifiers and title comparisons with Wikidata. The 232 editorial entries use title clues, descriptions or gameplay evidence as recorded per row. These are editorial judgments and can be revised. In particular, title clues alone do not verify gameplay.
+
+The CC0 dedication covers our contributions and does not cover linked reviews or other third-party works.
+
+For future edits, record the independent basis for each decision in the source field. For an ambiguous game, leave the genre unknown. Do not import category lists from external catalogues.

@@ -1,11 +1,11 @@
 {
   "format": 2,
-  "records": 3279,
-  "withGenres": 3074,
-  "withYear": 61,
-  "withPublisher": 31,
-  "bytes": 64661,
-  "sha256": "cd25e994fc4d0f9e6e585fd4c94a478e65c553dcd2ebf9b93239b6fb89b7ad05",
-  "updated": "2026-12-26T19:38:19.771Z",
-  "classified": 3074
+  "records": 2874,
+  "withGenres": 2108,
+  "withYear": 52,
+  "withPublisher": 26,
+  "bytes": 55491,
+  "sha256": "7244d516213fc74ac0f26ed69aff98930644d140ac9449712eec60a0556bfd62",
+  "updated": "2027-01-01T15:29:15.783Z",
+  "classified": 2094
 }
